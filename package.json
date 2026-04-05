@@ -9,13 +9,18 @@
     "deploy": "sanity deploy",
     "deploy-graphql": "sanity graphql deploy",
     "dev": "sanity dev",
-    "start": "sanity start"
+    "start": "sanity start",
+    "wp:migrate:full": "node ./scripts/wp-migrate-images.mjs",
+    "wp:migrate:full:dry": "node ./scripts/wp-migrate-images.mjs --dryRun",
+    "wp:ndjson:api": "node ./scripts/wp-to-sanity.mjs --source api --wpUrl https://example.com --out ./tmp/wp-posts.ndjson",
+    "wp:ndjson:xml": "node ./scripts/wp-to-sanity.mjs --source xml --xmlPath ./wp-export.xml --out ./tmp/wp-posts.ndjson"
   },
   "keywords": [
     "sanity"
   ],
   "dependencies": {
     "@sanity/vision": "^5.19.0",
+    "fast-xml-parser": "^5.3.1",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "sanity": "^5.19.0",
